@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface-canvas: #F5F4F0;
+  --surface-canvas-alt: #F6F5F2;
+  --surface-drawer: #FFFFFF;
+  --surface-subtle: #EAE8E2;
+  --ink-primary: #141413;
+  --ink-secondary: #686660;
+  --ink-muted: #9E9B93;
+  --hairline-rail: rgba(20, 20, 19, 0.22);
+  --border-subtle: rgba(20, 20, 19, 0.14);
+  --shadow-contact: radial-gradient(
+    ellipse at center,
+    rgba(20, 20, 19, 0.20) 0%,
+    rgba(20, 20, 19, 0.06) 45%,
+    rgba(20, 20, 19, 0) 72%
+  );
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overscroll-behavior: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-shadow {
+  background: var(--shadow-contact);
+}
+
+.flip-scene {
+  perspective: 1400px;
+}
+
+.flip-card {
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card {
+    transition-duration: 180ms !important;
+  }
+}
